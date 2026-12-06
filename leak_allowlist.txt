@@ -1,0 +1,9 @@
+hello@physaric.com # contact address from the brief
+first.last@enron.com | src/ tests/ # example name pattern used in comments and tests
+BODY-SENTINEL | src/ tests/ # marker word used in code and tests
+SUBJECT-SENTINEL | src/ tests/ # marker word used in code and tests
+/O=ENRON/… | src/ tests/ # Exchange form used as an example
+/o=enron/… | src/ tests/ # Exchange form used as an example
+/O=ENRON/OU=…/CN=… | src/ tests/ # Exchange form used as an example
+CN=RECIPIENTS | src/ tests/ # Exchange form used as an example
+IMCEANOTES- | src/ tests/ # Lotus form used as an example

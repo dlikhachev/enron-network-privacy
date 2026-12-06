@@ -1,0 +1,20 @@
+Message-ID: <e26-typo-domain@fake.example>
+Date: Tue, 1 May 2001 10:00:00 -0700 (PDT)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Typo Fakeperson" <typo.fakeperson@enron.colm>
+Subject: SUBJECT-SENTINEL e26-typo-domain
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice Testperson
+X-To: Typo Fakeperson
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e26-typo-domain.
+
+From: body-leak@example.net
+To: nobody@example.net

@@ -1,0 +1,21 @@
+Message-ID: <e1-three-mailboxes@fake.example>
+Date: Mon, 5 Mar 2001 10:15:00 -0800 (PST)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Bob Samplesmith" <bob.samplesmith@enron.com>
+Cc: "Carol Exampleton" <carol.exampleton@enron.com>
+Subject: SUBJECT-SENTINEL e1-three-mailboxes
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice Testperson
+X-To: Bob Samplesmith
+X-cc: Carol Exampleton
+X-bcc: 
+X-Folder: \testperson-c\inbox
+X-Origin: TESTPERSON-C
+X-FileName: testperson-c.nsf
+
+BODY-SENTINEL fake text for e1-three-mailboxes.
+
+From: body-leak@example.net
+To: nobody@example.net

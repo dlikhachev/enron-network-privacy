@@ -1,0 +1,22 @@
+Message-ID: <e3-bcc-equals-cc@fake.example>
+Date: Wed, 7 Mar 2001 09:30:00 -0800 (PST)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Bob Samplesmith" <bob.samplesmith@enron.com>
+Cc: "Carol Exampleton" <carol.exampleton@enron.com>
+Subject: SUBJECT-SENTINEL e3-bcc-equals-cc
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Bcc: "Carol Exampleton" <carol.exampleton@enron.com>
+X-From: Alice Testperson
+X-To: Bob Samplesmith
+X-cc: Carol Exampleton
+X-bcc: Carol Exampleton
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e3-bcc-equals-cc.
+
+From: body-leak@example.net
+To: nobody@example.net

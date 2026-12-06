@@ -1,0 +1,20 @@
+Message-ID: <e8-lotus@fake.example>
+Date: Tue, 3 Apr 2001 08:00:00 -0700 (PDT)
+From: "Uma Fakeuser" <IMCEANOTES-Uma+20Fakeuser+40ENRON@ENRON.com>
+To: "Alice Testperson" <alice.testperson@enron.com>
+Subject: SUBJECT-SENTINEL e8-lotus
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Uma Fakeuser
+X-To: Alice Testperson
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\inbox
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e8-lotus.
+
+From: body-leak@example.net
+To: nobody@example.net

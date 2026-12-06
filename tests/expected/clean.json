@@ -1,0 +1,26 @@
+{
+  "unique_emails": 29,
+  "bad_dates": 2,
+  "no_recipients": 2,
+  "bad_address_only": 1,
+  "outside_to_outside": 1,
+  "inside_to_outside_only": 1,
+  "mixed_inside_outside": 1,
+  "kept_in_network": 22,
+  "emails_with_three_mailboxes": 1,
+  "bcc_only_email_has_no_recipients": 1,
+  "bcc_ignored_copies_merged": 1,
+  "same_instant_other_timezone_merged": 1,
+  "copies_read": 39,
+  "copies_merged_away": 10,
+  "emails_after_merge": 24,
+  "emails_in_file": 23,
+  "bad_dates_copies": 2,
+  "no_recipients_copies": 3,
+  "mass_threshold": 20,
+  "emails_per_mailbox_count": {
+    "1": 15,
+    "2": 7,
+    "3": 1
+  }
+}

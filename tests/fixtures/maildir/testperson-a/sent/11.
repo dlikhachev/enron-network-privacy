@@ -1,0 +1,21 @@
+Message-ID: <e24-subdomain@fake.example>
+Date: Fri, 27 Apr 2001 10:00:00 -0700 (PDT)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Bob Samplesmith" <bob.samplesmith@enron.com>,
+	"Sub Domainfake" <sub.domainfake@ect.enron.com>
+Subject: SUBJECT-SENTINEL e24-subdomain
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice Testperson
+X-To: Bob Samplesmith, Sub Domainfake
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e24-subdomain.
+
+From: body-leak@example.net
+To: nobody@example.net

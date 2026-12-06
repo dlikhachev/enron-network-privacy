@@ -1,0 +1,20 @@
+Message-ID: <e16-outside-to-outside@fake.example>
+Date: Tue, 17 Apr 2001 08:00:00 -0700 (PDT)
+From: "Eve Outsider" <eve.outsider@example.com>
+To: "Frank Outsider" <frank.outsider@example.org>
+Subject: SUBJECT-SENTINEL e16-outside-to-outside
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Eve Outsider
+X-To: Frank Outsider
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-b\inbox
+X-Origin: TESTPERSON-B
+X-FileName: testperson-b.nsf
+
+BODY-SENTINEL fake text for e16-outside-to-outside.
+
+From: body-leak@example.net
+To: nobody@example.net

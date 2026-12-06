@@ -1,0 +1,20 @@
+Message-ID: <e10-middle-initial@fake.example>
+Date: Mon, 9 Apr 2001 08:00:00 -0700 (PDT)
+From: "Alice B. Testperson" <abtestperson@enron.com>
+To: "Carol Exampleton" <carol.exampleton@enron.com>
+Subject: SUBJECT-SENTINEL e10-middle-initial
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice B. Testperson
+X-To: Carol Exampleton
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e10-middle-initial.
+
+From: body-leak@example.net
+To: nobody@example.net

@@ -1,0 +1,10 @@
+Date: Mon, 5 Mar 2001 10:15:00 +0000
+From: alice.testperson@enron.com
+To: u@enron.colm, u@renron.com, u@enron.co, u@enron.com.example, u@enrononline.com, IMCEANOTES-jdoe+40partner+2Eexample@enron.com, /o=other/ou=x/cn=recipients/cn=bob, undisclosed-recipients:;, bob@localhost, nobodyatall, partner@PARTNER.example, second@partner.example
+Cc: partner@partner.example
+Subject: SUBJECT-SENTINEL addr_outside
+
+BODY-SENTINEL fake text.
+
+From: body-leak@example.net
+To: nobody@example.net

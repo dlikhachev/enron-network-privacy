@@ -1,0 +1,20 @@
+Message-ID: <e22-plain@fake.example>
+Date: Wed, 25 Apr 2001 10:00:00 -0700 (PDT)
+From: "Carol Exampleton" <carol.exampleton@enron.com>
+To: "Bob Samplesmith" <bob.samplesmith@enron.com>
+Subject: SUBJECT-SENTINEL e22-plain
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Carol Exampleton
+X-To: Bob Samplesmith
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-c\sent
+X-Origin: TESTPERSON-C
+X-FileName: testperson-c.nsf
+
+BODY-SENTINEL fake text for e22-plain.
+
+From: body-leak@example.net
+To: nobody@example.net

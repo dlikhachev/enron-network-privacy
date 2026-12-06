@@ -1,0 +1,21 @@
+Message-ID: <e25-enron-net-and-uk@fake.example>
+Date: Mon, 30 Apr 2001 10:00:00 -0700 (PDT)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Net Fakeperson" <net.fakeperson@enron.net>,
+	"Uk Fakeperson" <uk.fakeperson@enron.co.uk>
+Subject: SUBJECT-SENTINEL e25-enron-net-and-uk
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice Testperson
+X-To: Net Fakeperson, Uk Fakeperson
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e25-enron-net-and-uk.
+
+From: body-leak@example.net
+To: nobody@example.net

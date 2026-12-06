@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -u
+
+MAX_BYTES=$((5 * 1024 * 1024))
+ROOT=$(git rev-parse --show-toplevel)
+fail=0
+scan_files=()
+
+skip_list=$(git show :.leakscan_skip 2>/dev/null || true)
+
+skipped() {
+  case "$1" in
+    tests/fixtures/*|tests/expected/*) return 0 ;;
+  esac
+  [ -n "$skip_list" ] && grep -Fxq -- "$1" <<<"$skip_list"
+}
+
+while IFS= read -r -d '' path; do
+  case "$path" in
+    data/*|*/data/*|*.key|.env|.env.*|*/.env|*/.env.*|*.parquet|*.tar.gz|*.mbox)
+      echo "pre-commit: blocked $path (data, key, env or archive file)" >&2
+      fail=1
+      continue
+      ;;
+  esac
+  size=$(git cat-file -s ":$path" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$MAX_BYTES" ]; then
+    echo "pre-commit: blocked $path ($size bytes, limit $MAX_BYTES)" >&2
+    fail=1
+    continue
+  fi
+  skipped "$path" || scan_files+=("$path")
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+if [ "$fail" -ne 0 ]; then
+  echo "pre-commit: fix: git restore --staged <path>" >&2
+  exit 1
+fi
+
+if [ "${#scan_files[@]}" -gt 0 ]; then
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  git checkout-index --prefix="$tmp/" -- "${scan_files[@]}" || exit 1
+  git show :leak_allowlist.txt > "$tmp/.allowlist.staged" 2>/dev/null || : > "$tmp/.allowlist.staged"
+  cd "$tmp" || exit 1
+  export LEAK_ALLOWLIST="$tmp/.allowlist.staged"
+  export DATA_DIR="${DATA_DIR:-$ROOT/data}"
+  if [ -n "${ENRON_PYTHON:-}" ]; then
+    # shellcheck disable=SC2086
+    $ENRON_PYTHON -m enron_net leakscan "${scan_files[@]}" || exit 1
+  else
+    uv run --frozen --project "$ROOT" python -m enron_net leakscan "${scan_files[@]}" || exit 1
+  fi
+fi
+exit 0

@@ -1,0 +1,20 @@
+Message-ID: <e4-year-0001@fake.example>
+Date: Mon, 1 Jan 0001 00:00:00 +0000
+From: "Bob Samplesmith" <bob.samplesmith@enron.com>
+To: "Alice Testperson" <alice.testperson@enron.com>
+Subject: SUBJECT-SENTINEL e4-year-0001
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Bob Samplesmith
+X-To: Alice Testperson
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-b\sent
+X-Origin: TESTPERSON-B
+X-FileName: testperson-b.nsf
+
+BODY-SENTINEL fake text for e4-year-0001.
+
+From: body-leak@example.net
+To: nobody@example.net

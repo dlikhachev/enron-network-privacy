@@ -1,0 +1,9 @@
+Date: Mon, 5 Mar 2001 10:15:00 +0000
+From: alice.testperson@enron.com
+To: x@ect.enron.com, u@a.b.enron.net, y@enron.co.uk, .Mixed.Case@Enron.COM, <angle.only@enron.com>, "Doe, Jane" <jane.doe@enron.com>, Jeff Doe/HOU/ECT@ECT, /O=ENRON/OU=NA/CN=RECIPIENTS/CN=JDOE, /O=ENRON/OU=NA/CN=RECIPIENTS/CN=PDOE@enron.com, IMCEANOTES-PDOE+40ECT@enron.com
+Subject: SUBJECT-SENTINEL addr_inside
+
+BODY-SENTINEL fake text.
+
+From: body-leak@example.net
+To: nobody@example.net

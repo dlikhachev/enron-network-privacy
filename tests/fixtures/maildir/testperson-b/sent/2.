@@ -1,0 +1,20 @@
+Message-ID: <e6-tz-plus1@fake.example>
+Date: Fri, 1 Jun 2001 09:00:00 +0100
+From: "Bob Samplesmith" <bob.samplesmith@enron.com>
+To: "Alice Testperson" <alice.testperson@enron.com>
+Subject: SUBJECT-SENTINEL e6-tz-plus1
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Bob Samplesmith
+X-To: Alice Testperson
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-b\sent
+X-Origin: TESTPERSON-B
+X-FileName: testperson-b.nsf
+
+BODY-SENTINEL fake text for e6-tz-plus1.
+
+From: body-leak@example.net
+To: nobody@example.net

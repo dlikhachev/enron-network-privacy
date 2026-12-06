@@ -1,0 +1,19 @@
+Message-ID: <fake-dupcc@fake.example>
+Date: Mon, 5 Mar 2001 10:15:00 +0100 (CET)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Bob Samplesmith" <bob.samplesmith@enron.com>
+Cc: Carol Exampleton <carol.exampleton@enron.com>
+X-From: Alice Testperson
+X-To: Bob Samplesmith
+X-cc: Carol Exampleton
+X-Folder: \edge\inbox
+X-Origin: EDGE-A
+X-FileName: edge-a.nsf
+Cc: second.cc@enron.com
+Date: Tue, 6 Mar 2001 10:00:00 +0000
+Subject: SUBJECT-SENTINEL dupcc
+
+BODY-SENTINEL fake text.
+
+From: body-leak@example.net
+To: nobody@example.net

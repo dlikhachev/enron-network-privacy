@@ -1,0 +1,9 @@
+Date: Mon, 1 Jan 0001 00:00:00 -0800
+From: alice.testperson@enron.com
+To: bob.samplesmith@enron.com
+Subject: SUBJECT-SENTINEL date_year0001
+
+BODY-SENTINEL fake text.
+
+From: body-leak@example.net
+To: nobody@example.net

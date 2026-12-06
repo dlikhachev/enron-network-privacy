@@ -1,0 +1,9 @@
+Date: Mon, 5 Mar 2001 10:15:00 +0000
+From: dana.sender@enron.com
+To: /O=ENRON/OU=NA/CN=RECIPIENTS/CN=PPAIRPERSON@enron.com
+Subject: SUBJECT-SENTINEL pair_exchange
+
+BODY-SENTINEL fake text.
+
+From: body-leak@example.net
+To: nobody@example.net

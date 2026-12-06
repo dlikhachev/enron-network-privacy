@@ -1,0 +1,9 @@
+Date: Tue, 31 Dec 2002 23:59:59 -0800
+From: alice.testperson@enron.com
+To: bob.samplesmith@enron.com
+Subject: SUBJECT-SENTINEL date_edge_2002
+
+BODY-SENTINEL fake text.
+
+From: body-leak@example.net
+To: nobody@example.net

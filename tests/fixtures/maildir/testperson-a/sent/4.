@@ -1,0 +1,21 @@
+Message-ID: <e7-exchange@fake.example>
+Date: Mon, 2 Apr 2001 08:00:00 -0700 (PDT)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Bob Samplesmith" <bob.samplesmith@enron.com>,
+	Tina Fakeuser </O=ENRON/OU=NA/CN=RECIPIENTS/CN=TFAKEUSER1>
+Subject: SUBJECT-SENTINEL e7-exchange
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice Testperson
+X-To: Bob Samplesmith, Tina Fakeuser
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e7-exchange.
+
+From: body-leak@example.net
+To: nobody@example.net

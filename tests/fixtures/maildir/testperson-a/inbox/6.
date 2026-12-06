@@ -1,0 +1,20 @@
+Message-ID: <e12-pat-two@fake.example>
+Date: Wed, 11 Apr 2001 08:00:00 -0700 (PDT)
+From: "Pat Doublename" <patricia.doublename@enron.com>
+To: "Alice Testperson" <alice.testperson@enron.com>
+Subject: SUBJECT-SENTINEL e12-pat-two
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Pat Doublename
+X-To: Alice Testperson
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\inbox
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e12-pat-two.
+
+From: body-leak@example.net
+To: nobody@example.net

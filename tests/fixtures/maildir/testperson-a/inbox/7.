@@ -1,0 +1,20 @@
+Message-ID: <e15-non-ascii@fake.example>
+Date: Mon, 16 Apr 2001 08:00:00 -0700 (PDT)
+From: "Müller, Zoë" <zoe.mullerfake@enron.com>
+To: "Alice Testperson" <alice.testperson@enron.com>
+Subject: SUBJECT-SENTINEL e15-non-ascii
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Müller, Zoë
+X-To: Alice Testperson
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\inbox
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e15-non-ascii.
+
+From: body-leak@example.net
+To: nobody@example.net

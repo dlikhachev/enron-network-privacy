@@ -1,0 +1,9 @@
+src/enron_net/config.py
+src/enron_net/leakscan.py
+src/enron_net/synth.py
+tests/test_fixture.py
+tests/test_hook.py
+tests/test_leakscan.py
+tests/test_synth.py
+tests/test_config.py
+leak_allowlist.txt

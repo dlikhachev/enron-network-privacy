@@ -1,0 +1,20 @@
+Message-ID: <e17-inside-to-outside-only@fake.example>
+Date: Wed, 18 Apr 2001 08:00:00 -0700 (PDT)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Eve Outsider" <eve.outsider@example.com>
+Subject: SUBJECT-SENTINEL e17-inside-to-outside-only
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice Testperson
+X-To: Eve Outsider
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e17-inside-to-outside-only.
+
+From: body-leak@example.net
+To: nobody@example.net

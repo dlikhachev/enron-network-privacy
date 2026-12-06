@@ -1,0 +1,21 @@
+Message-ID: <e18-mixed@fake.example>
+Date: Thu, 19 Apr 2001 08:00:00 -0700 (PDT)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Bob Samplesmith" <bob.samplesmith@enron.com>,
+	"Eve Outsider" <eve.outsider@example.com>
+Subject: SUBJECT-SENTINEL e18-mixed
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice Testperson
+X-To: Bob Samplesmith, Eve Outsider
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e18-mixed.
+
+From: body-leak@example.net
+To: nobody@example.net

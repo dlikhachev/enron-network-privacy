@@ -1,0 +1,20 @@
+Message-ID: <e23-plain@fake.example>
+Date: Thu, 26 Apr 2001 10:00:00 -0700 (PDT)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Carol Exampleton" <carol.exampleton@enron.com>
+Subject: SUBJECT-SENTINEL e23-plain
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice Testperson
+X-To: Carol Exampleton
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e23-plain.
+
+From: body-leak@example.net
+To: nobody@example.net

@@ -1,0 +1,10 @@
+{
+  "inside_addresses": 18,
+  "bad_addresses": 1,
+  "persons": 15,
+  "outside_organizations": 2,
+  "address_kinds": {"smtp": 15, "exchange": 1, "lotus": 2},
+  "joins_by_rule": {"name_variant": 1, "exchange": 1, "lotus": 1},
+  "unclear_names": 1,
+  "one_word_names_not_joined": 1
+}

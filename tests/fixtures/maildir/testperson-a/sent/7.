@@ -1,0 +1,20 @@
+Message-ID: <e13-bcc-only@fake.example>
+Date: Thu, 12 Apr 2001 08:00:00 -0700 (PDT)
+From: "Alice Testperson" <alice.testperson@enron.com>
+Subject: SUBJECT-SENTINEL e13-bcc-only
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Bcc: "Bob Samplesmith" <bob.samplesmith@enron.com>
+X-From: Alice Testperson
+X-To: 
+X-cc: 
+X-bcc: Bob Samplesmith
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e13-bcc-only.
+
+From: body-leak@example.net
+To: nobody@example.net

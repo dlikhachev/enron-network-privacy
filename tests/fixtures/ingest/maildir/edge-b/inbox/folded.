@@ -1,0 +1,11 @@
+Date: Mon, 5 Mar 2001 10:15:00 +0000
+From: alice.testperson@enron.com
+To: bob.samplesmith@enron.com,
+	folded.second@enron.com,
+ carol.exampleton@enron.com
+Subject: SUBJECT-SENTINEL folded
+
+BODY-SENTINEL fake text.
+
+From: body-leak@example.net
+To: nobody@example.net

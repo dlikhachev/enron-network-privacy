@@ -1,0 +1,22 @@
+Message-ID: <e2-folded-to@fake.example>
+Date: Tue, 6 Mar 2001 11:00:00 -0800 (PST)
+From: "Alice Testperson" <alice.testperson@enron.com>
+To: "Bob Samplesmith" <bob.samplesmith@enron.com>,
+	"Carol Exampleton" <carol.exampleton@enron.com>,
+	"Dan Mockwell" <dan.mockwell@enron.com>
+Subject: SUBJECT-SENTINEL e2-folded-to
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Alice Testperson
+X-To: Bob Samplesmith, Carol Exampleton, Dan Mockwell
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-a\sent
+X-Origin: TESTPERSON-A
+X-FileName: testperson-a.nsf
+
+BODY-SENTINEL fake text for e2-folded-to.
+
+From: body-leak@example.net
+To: nobody@example.net

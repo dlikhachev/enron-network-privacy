@@ -1,0 +1,24 @@
+# Data and secrets never enter git
+data/
+*.key
+.env
+.env.*
+*.parquet
+*.tar.gz
+*.mbox
+
+# The brief is Physaric's document
+physaric_engineering_case_enron.pdf
+
+# Internal working notes, plans and specs (not part of the deliverables)
+docs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store

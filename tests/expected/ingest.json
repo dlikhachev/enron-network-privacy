@@ -1,0 +1,251 @@
+{
+  "files": 39,
+  "mailboxes": 3,
+  "folder_names": 3,
+  "files_per_mailbox": {
+    "testperson-a": 25,
+    "testperson-b": 9,
+    "testperson-c": 5
+  },
+  "unique_message_ids": 29,
+  "folded_to_headers": 1,
+  "files_with_bcc_header": 2,
+  "run": {
+    "edge": {
+      "files": 24,
+      "messages": 24,
+      "recipients": 51,
+      "lookup_rows": 18,
+      "xnames_rows": 15,
+      "mailboxes": 2,
+      "fields": {
+        "message-id": 5,
+        "date": 22,
+        "from": 22,
+        "to": 23,
+        "subject": 21,
+        "cc": 6,
+        "bcc": 1,
+        "mime-version": 0,
+        "content-type": 0,
+        "content-transfer-encoding": 0,
+        "x-from": 5,
+        "x-to": 5,
+        "x-cc": 5,
+        "x-bcc": 1,
+        "x-folder": 5,
+        "x-origin": 5,
+        "x-filename": 5,
+        "unknown": 1
+      },
+      "addresses": {
+        "inside": [
+          22,
+          38
+        ],
+        "outside": [
+          0,
+          6
+        ],
+        "invalid": [
+          0,
+          7
+        ],
+        "invalid:no_at": [
+          0,
+          1
+        ],
+        "invalid:no_dot": [
+          0,
+          1
+        ],
+        "invalid:typo": [
+          0,
+          3
+        ],
+        "invalid:group": [
+          0,
+          1
+        ],
+        "invalid:other_exchange": [
+          0,
+          1
+        ],
+        "invalid:other": [
+          0,
+          0
+        ]
+      },
+      "dates": {
+        "ok": 16,
+        "no_offset": 1,
+        "out_of_range": 4,
+        "unparsable": 1,
+        "missing": 2,
+        "out_of_range_before": 2,
+        "out_of_range_after": 2
+      },
+      "reader": {
+        "capped": 1,
+        "latin1": 1,
+        "duplicates": 2,
+        "skipped_lines": 2,
+        "no_sender": 2
+      },
+      "recipients_per_message": {
+        "0": 1,
+        "1": 15,
+        "2-4": 6,
+        "5-9": 0,
+        "10-19": 2,
+        "20-49": 0,
+        "50+": 0
+      }
+    },
+    "main": {
+      "files": 39,
+      "messages": 39,
+      "recipients": 52,
+      "lookup_rows": 22,
+      "xnames_rows": 82,
+      "mailboxes": 3,
+      "fields": {
+        "message-id": 39,
+        "date": 39,
+        "from": 39,
+        "to": 37,
+        "subject": 39,
+        "cc": 6,
+        "bcc": 2,
+        "mime-version": 39,
+        "content-type": 39,
+        "content-transfer-encoding": 39,
+        "x-from": 39,
+        "x-to": 39,
+        "x-cc": 39,
+        "x-bcc": 39,
+        "x-folder": 39,
+        "x-origin": 39,
+        "x-filename": 39,
+        "unknown": 0
+      },
+      "addresses": {
+        "inside": [
+          38,
+          47
+        ],
+        "outside": [
+          1,
+          4
+        ],
+        "invalid": [
+          0,
+          1
+        ],
+        "invalid:no_at": [
+          0,
+          0
+        ],
+        "invalid:no_dot": [
+          0,
+          0
+        ],
+        "invalid:typo": [
+          0,
+          1
+        ],
+        "invalid:group": [
+          0,
+          0
+        ],
+        "invalid:other_exchange": [
+          0,
+          0
+        ],
+        "invalid:other": [
+          0,
+          0
+        ]
+      },
+      "dates": {
+        "ok": 37,
+        "no_offset": 0,
+        "out_of_range": 2,
+        "unparsable": 0,
+        "missing": 0,
+        "out_of_range_before": 1,
+        "out_of_range_after": 1
+      },
+      "reader": {
+        "capped": 0,
+        "latin1": 0,
+        "duplicates": 0,
+        "skipped_lines": 0,
+        "no_sender": 0
+      },
+      "recipients_per_message": {
+        "0": 2,
+        "1": 24,
+        "2-4": 13,
+        "5-9": 0,
+        "10-19": 0,
+        "20-49": 0,
+        "50+": 0
+      }
+    }
+  },
+  "addresses": {
+    "alice": "alice.testperson@enron.com",
+    "bob": "bob.samplesmith@enron.com",
+    "carol": "carol.exampleton@enron.com",
+    "jane": "jane.doe@enron.com",
+    "pat": "pat.pairperson@enron.com",
+    "sender": "a.sender@enron.com",
+    "target": "b.target@enron.com",
+    "body_from": "nobody@example.net",
+    "top": "x@enron.com",
+    "exchange_pair": "/o=enron/ou=na/cn=recipients/cn=ppairperson"
+  },
+  "inside_forms": [
+    [
+      "x@ect.enron.com",
+      "smtp"
+    ],
+    [
+      "u@a.b.enron.net",
+      "smtp"
+    ],
+    [
+      "y@enron.co.uk",
+      "smtp"
+    ],
+    [
+      "mixed.case@enron.com",
+      "smtp"
+    ],
+    [
+      "angle.only@enron.com",
+      "smtp"
+    ],
+    [
+      "jane.doe@enron.com",
+      "smtp"
+    ],
+    [
+      "jeff doe/hou/ect@ect",
+      "lotus"
+    ],
+    [
+      "/o=enron/ou=na/cn=recipients/cn=jdoe",
+      "exchange"
+    ],
+    [
+      "/o=enron/ou=na/cn=recipients/cn=pdoe",
+      "exchange"
+    ],
+    [
+      "imceanotes-pdoe+40ect@enron.com",
+      "lotus"
+    ]
+  ]
+}

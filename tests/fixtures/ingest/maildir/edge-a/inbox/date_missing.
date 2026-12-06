@@ -1,0 +1,8 @@
+From: alice.testperson@enron.com
+To: bob.samplesmith@enron.com
+Subject: SUBJECT-SENTINEL date_missing
+
+BODY-SENTINEL fake text.
+
+From: body-leak@example.net
+To: nobody@example.net

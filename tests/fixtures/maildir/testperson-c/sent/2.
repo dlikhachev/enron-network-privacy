@@ -1,0 +1,19 @@
+Message-ID: <e14-no-recipients@fake.example>
+Date: Fri, 13 Apr 2001 08:00:00 -0700 (PDT)
+From: "Carol Exampleton" <carol.exampleton@enron.com>
+Subject: SUBJECT-SENTINEL e14-no-recipients
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-From: Carol Exampleton
+X-To: 
+X-cc: 
+X-bcc: 
+X-Folder: \testperson-c\sent
+X-Origin: TESTPERSON-C
+X-FileName: testperson-c.nsf
+
+BODY-SENTINEL fake text for e14-no-recipients.
+
+From: body-leak@example.net
+To: nobody@example.net
