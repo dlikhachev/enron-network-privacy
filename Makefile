@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 RUN := uv run --frozen python -m enron_net
-STAGE_TARGETS := ingest clean-step identity analyze risk report
+STAGE_TARGETS := ingest clean-step identity analyze risk report pdf
 
 .PHONY: setup key download all test clean hooks leakscan $(STAGE_TARGETS)
 
@@ -25,7 +25,7 @@ leakscan:
 all: setup
 	$(RUN) key --if-missing
 	scripts/download.sh
-	$(MAKE) ingest clean-step identity analyze risk report
+	$(MAKE) ingest clean-step identity analyze risk report pdf
 	$(MAKE) leakscan
 
 test:
@@ -35,8 +35,8 @@ test:
 	uv run --frozen pytest
 
 clean:
-	@echo 'warning: removes deliverables/PRESENTATION.md and deliverables/figures/; make all recreates them'
-	rm -rf data/private data/work deliverables/PRESENTATION.md deliverables/figures
+	@echo 'warning: removes deliverables/PRESENTATION.md, the three PDFs in deliverables/ and deliverables/figures/; make all recreates them'
+	rm -rf data/private data/work deliverables/PRESENTATION.md deliverables/PRESENTATION.pdf deliverables/DECISIONS.pdf deliverables/AI_WORKFLOW.pdf deliverables/figures
 
 hooks:
 	git config core.hooksPath .githooks

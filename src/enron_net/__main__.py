@@ -11,6 +11,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     for stage in STAGES:
         sub.add_parser(stage, help=f"run the {stage} step (not implemented yet)")
+    sub.add_parser("pdf", help="render the deliverables as PDF")
     key = sub.add_parser("key", help="create the HMAC key file")
     key.add_argument("--if-missing", action="store_true")
     scan = sub.add_parser("leakscan", help="scan files for leaks")
@@ -44,6 +45,10 @@ def main(argv: list[str] | None = None) -> int:
         from . import report
 
         return report.main()
+    if args.command == "pdf":
+        from . import pdf
+
+        return pdf.main()
     if args.command in STAGES:
         print(f"{args.command}: not implemented yet", file=sys.stderr)
         return 1

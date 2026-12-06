@@ -9,6 +9,8 @@ dependencies = [
     "networkx",
     "matplotlib",
     "pypdf",
+    "pypandoc-binary>=1.17",
+    "typst>=0.15.2",
 ]
 
 [dependency-groups]

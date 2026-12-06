@@ -12,7 +12,17 @@ from helpers import ROOT, run
 def test_all_dry_run_order():
     out = run(["make", "-n", "all"]).stdout
     steps = re.findall(r"enron_net (\w+)", out)
-    assert steps == ["key", "ingest", "clean", "identity", "analyze", "risk", "report", "leakscan"]
+    assert steps == [
+        "key",
+        "ingest",
+        "clean",
+        "identity",
+        "analyze",
+        "risk",
+        "report",
+        "pdf",
+        "leakscan",
+    ]
     assert out.index("uv sync") < out.index("key --if-missing") < out.index("download.sh")
     assert out.index("download.sh") < out.index("enron_net ingest")
 
@@ -52,6 +62,7 @@ def test_all_passes_every_stage(synth_run):
     assert "*The question we checked:" in short
     assert (base / "deliverables" / "figures" / "network.png").exists()
     assert not (base / "deliverables" / "figures" / "finding.png").exists()
+    assert (base / "deliverables" / "PRESENTATION.pdf").read_bytes().startswith(b"%PDF")
 
 
 def test_synth_corpus_planted_december_2001_change_is_found(synth_run):
@@ -83,13 +94,19 @@ def test_clean_removes_only_generated_files_and_slides_are_gone():
     clean = run(["make", "-n", "clean"]).stdout
     assert "data/raw" not in clean and "data/private" in clean
     assert "deliverables/PRESENTATION.md" in clean and "deliverables/figures" in clean
-    assert "DECISIONS" not in clean and "AI_WORKFLOW" not in clean
+    assert "deliverables/*.pdf" not in clean
+    assert all(
+        f"deliverables/{n}.pdf" in clean for n in ("PRESENTATION", "DECISIONS", "AI_WORKFLOW")
+    )
+    assert "DECISIONS.md" not in clean and "AI_WORKFLOW.md" not in clean
     assert "deliverables " not in clean and not clean.strip().endswith("deliverables")
 
 
 def test_deliverables_layout_and_no_public_link_into_docs():
     names = {p.name for p in (ROOT / "deliverables").glob("*.md")}
     assert names == {"PRESENTATION.md", "DECISIONS.md", "AI_WORKFLOW.md"}
+    pdfs = {p.name for p in (ROOT / "deliverables").glob("*.pdf")}
+    assert pdfs == {n.replace(".md", ".pdf") for n in names}
     assert (ROOT / "deliverables" / "figures" / "network.png").exists()
     public = [ROOT / "README.md", *(ROOT / "deliverables").glob("*.md")]
     for path in public:
