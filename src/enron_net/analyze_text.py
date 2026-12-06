@@ -133,8 +133,8 @@ def finding_text(comps: list[Comparison]) -> dict:
         volume, got = _detail(comps, p, f"In {{p_{p}}},", True)
         if volume:
             parts.append(
-                volume + " People's own mailboxes were less complete then (see the limits), "
-                "so we do not count this as a change."
+                volume + " People's own mailboxes were less complete then "
+                "(see the limits section of PRESENTATION.md), so we do not count this as a change."
             )
             cells |= got
     body, got = _detail(comps, "oct_nov", "In {p_oct_nov},", None)

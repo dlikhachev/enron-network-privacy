@@ -35,8 +35,8 @@ test:
 	uv run --frozen pytest
 
 clean:
-	@echo 'warning: removes deliverables/PRESENTATION.md, the three PDFs in deliverables/ and deliverables/figures/; make all recreates them'
-	rm -rf data/private data/work deliverables/PRESENTATION.md deliverables/PRESENTATION.pdf deliverables/DECISIONS.pdf deliverables/AI_WORKFLOW.pdf deliverables/figures
+	@echo 'warning: removes deliverables/PRESENTATION.md, deliverables/APPENDIX.md, the four PDFs in deliverables/ and deliverables/figures/; make all recreates them'
+	rm -rf data/private data/work deliverables/PRESENTATION.md deliverables/APPENDIX.md deliverables/PRESENTATION.pdf deliverables/APPENDIX.pdf deliverables/DECISIONS.pdf deliverables/AI_WORKFLOW.pdf deliverables/figures
 
 hooks:
 	git config core.hooksPath .githooks

@@ -243,7 +243,7 @@ def render_text(block: dict, params: dict) -> str:
 def render_table(block: dict) -> str:
     hidden = _hidden_cells(block)
     decimals = block.get("decimals", {})
-    lines = [f"#### {block['title']}", ""] if block.get("title") else []
+    lines = [f"### {block['title']}", ""] if block.get("title") else []
     marked = False
     lines += ["| " + " | ".join(block["columns"]) + " |", "|" + "---|" * len(block["columns"])]
     rows = _rows(block)
@@ -488,25 +488,42 @@ def _limits_section(docs, figures: Path) -> list[str]:
     return parts
 
 
+def _detail(block: dict, doc: dict, step: str, figures: Path) -> list[str]:
+    if block["type"] == "table":
+        sentence = INTRO.get((step, block["id"]))
+        parts = [sentence, ""] if sentence else []
+        block = _readable(block, step)
+        return [*parts, _render(block, doc, figures), ""]
+    return [_render(block, doc, figures), ""]
+
+
+def _evidence(docs, figures: Path) -> list[str]:
+    parts = ["## 7. Evidence", ""]
+    for step, ids in EVIDENCE_IDS:
+        doc = docs[step]
+        if doc is None:
+            parts += [f"{TITLES[step]}: not run", ""]
+            continue
+        for block in _blocks(doc, ids):
+            parts += _detail(block, doc, step, figures)
+    parts += ["### The 10 most important assumptions", ""]
+    parts += [f"{i}. {text}" for i, text in enumerate(ASSUMPTIONS_TOP, 1)]
+    parts += ["", APPENDIX_LINK, ""]
+    return parts
+
+
 def _appendix(docs, figures: Path) -> list[str]:
-    parts = ["## 7. Technical appendix", ""]
+    parts = ["# Technical appendix", "", APPENDIX_OPENER, ""]
     for step in schema.REPORT_JSON_STEPS:
         doc = docs[step]
-        parts += [f"### {doc['title'] if doc else TITLES[step]}", ""]
+        parts += [f"## {doc['title'] if doc else TITLES[step]}", ""]
         if doc is None:
             parts += ["not run", ""]
             continue
+        skip = MAIN_IDS.get(step, ()) + dict(EVIDENCE_IDS).get(step, ())
         for block in doc["blocks"]:
-            if block["id"].startswith("short_") or block["id"] in MAIN_IDS.get(step, ()):
-                continue
-            if block["type"] == "table":
-                sentence = INTRO.get((step, block["id"]))
-                parts += [sentence, ""] if sentence else []
-                block = _readable(block, step)
-            parts += [_render(block, doc, figures), ""]
-    parts += ["### The 10 most important assumptions", ""]
-    parts += [f"{i}. {text}" for i, text in enumerate(ASSUMPTIONS_TOP, 1)]
-    parts += [""]
+            if not block["id"].startswith("short_") and block["id"] not in skip:
+                parts += _detail(block, doc, step, figures)
     return parts
 
 
@@ -556,6 +573,11 @@ MAIN_IDS = {
 }
 
 
+EVIDENCE_IDS = (("analyze", ("evidence", "method_text")), ("risk", ("risk",)))
+APPENDIX_OPENER = "Technical details behind [PRESENTATION.md](PRESENTATION.md)."
+APPENDIX_LINK = "All other details: [APPENDIX.md](APPENDIX.md)"
+
+
 def _finding_section(docs, figures: Path) -> list[str]:
     doc = docs["analyze"]
     parts = ["## 3. The 2001 finding", ""]
@@ -582,7 +604,7 @@ def _short_text(docs: dict[str, dict | None]) -> str:
     return "\n\n".join(paragraphs) if paragraphs else "The analysis was not run."
 
 
-def build(docs: dict[str, dict | None], figures: Path) -> str:
+def build(docs: dict[str, dict | None], figures: Path) -> tuple[str, str]:
     for doc in docs.values():
         if doc is not None:
             validate_step(doc)
@@ -602,18 +624,19 @@ def build(docs: dict[str, dict | None], figures: Path) -> str:
     parts += _risk_section(docs, figures)
     parts += _raw_section(docs)
     parts += _limits_section(docs, figures)
-    parts += _appendix(docs, figures)
-    body = "\n".join(parts)
-    if HEX16.search(body):
+    parts += _evidence(docs, figures)
+    texts = ["\n".join(parts) + "\n", "\n".join(_appendix(docs, figures)) + "\n"]
+    if any(HEX16.search(t) for t in texts):
         raise ReportError("a 16-hex code token reached the report")
-    return body + "\n"
+    return texts[0], texts[1]
 
 
 def run() -> int:
     out = config.reports_dir()
     out.mkdir(parents=True, exist_ok=True)
-    text = build(_load(config.work_dir()), out / "figures")
-    (out / "PRESENTATION.md").write_text(text)
+    presentation, appendix = build(_load(config.work_dir()), out / "figures")
+    (out / "PRESENTATION.md").write_text(presentation)
+    (out / "APPENDIX.md").write_text(appendix)
     return 0
 
 

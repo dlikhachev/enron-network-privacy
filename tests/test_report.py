@@ -20,6 +20,10 @@ def cell(value, n):
     return {"value": value, "n_people": n}
 
 
+def both(docs):
+    return "\n".join(report.build(docs, ROOT / "unused"))
+
+
 def doc(blocks, params=None):
     return {"step": "risk", "title": "Risk", "params": params or {}, "blocks": blocks}
 
@@ -27,7 +31,7 @@ def doc(blocks, params=None):
 def render(blocks, params=None):
     docs: dict[str, dict | None] = {s: None for s in report.schema.REPORT_JSON_STEPS}
     docs["risk"] = doc(blocks, params)
-    return report.build(docs, ROOT / "unused")
+    return both(docs)
 
 
 def table(rows, total=None, columns=("Group", "Count")):
@@ -190,6 +194,10 @@ def results(work, tmp_path):
     return (tmp_path / "PRESENTATION.md").read_text()
 
 
+def appendix_of(tmp_path):
+    return (tmp_path / "APPENDIX.md").read_text()
+
+
 def test_full_run_is_stable_across_keys_and_hash_seeds(work, tmp_path, throwaway_key):
     other_key = tmp_path / "other.key"
     other_key.write_text("different")
@@ -199,7 +207,7 @@ def test_full_run_is_stable_across_keys_and_hash_seeds(work, tmp_path, throwaway
     assert (work / "work" / "report" / "analyze.json").read_bytes() == first_json
     one, two = read_all(tmp_path / "r1"), read_all(tmp_path / "r2")
     assert one == two
-    assert set(one) == {"PRESENTATION.md", "figures/network.png"}
+    assert set(one) == {"PRESENTATION.md", "APPENDIX.md", "figures/network.png"}
 
 
 def test_results_have_the_seven_sections_in_order(work, tmp_path):
@@ -212,9 +220,10 @@ def test_results_have_the_seven_sections_in_order(work, tmp_path):
         "4. Can people be recognised?",
         "5. What we found in the raw data and what we did about it",
         "6. Limits",
-        "7. Technical appendix",
+        "7. Evidence",
     ]
-    assert text.rstrip().endswith("10. No published number describes fewer than 10 people.")
+    assert text.rstrip().endswith("All other details: [APPENDIX.md](APPENDIX.md)")
+    assert "10. No published number describes fewer than 10 people." in text
     assert "![Colleagues per person (average)](figures/network.png)" in text
     assert not re.search(r"[0-9a-f]{16}", text.split("## 6. Limits")[0])
     for png in (tmp_path / "figures").glob("*.png"):
@@ -278,14 +287,51 @@ def test_limits_show_retention_numbers(work, tmp_path):
     assert "| Jan–Mar 2001 |" in limits and "Also in own mailbox (%)" in limits
 
 
-def test_appendix_has_detail_and_not_the_main_tables_twice(work, tmp_path):
+def test_evidence_section_holds_only_the_two_detail_tables_and_top_ten(work, tmp_path):
     text = results(work, tmp_path)
-    appendix = text.split("## 7. Technical appendix")[1]
-    assert "Owners present" in appendix and "Lower end of range" in appendix
-    assert re.search(r"re-drew the group of owners \d+ times", appendix)
-    assert "about one of the 16 ranges may miss zero by luck alone" in appendix
+    evidence = text.split("## 7. Evidence")[1]
+    assert "Lower end of range" in evidence and "Owners compared" in evidence
+    assert re.search(r"re-drew the group of owners \d+ times", evidence)
+    assert "about one of the 16 ranges may miss zero by luck alone" in evidence
+    assert "| Emails sent | Dec 2001 |" in evidence
+    assert "Risk: not run" in evidence
+    assert evidence.index("Lower end") < evidence.index("### The 10 most important")
+    assert "Owners present" not in evidence and "Data read" not in evidence
+    assert "copies read" not in evidence and "Whether the December finding" not in evidence
+    assert evidence.rstrip().endswith("All other details: [APPENDIX.md](APPENDIX.md)")
     assert text.count("| Emails sent | Dec 2001 |") == 1
-    assert "not run" in appendix
+
+
+def test_risk_table_goes_to_evidence_and_the_rest_of_risk_to_appendix():
+    docs: dict[str, dict | None] = {s: None for s in report.schema.REPORT_JSON_STEPS}
+    cols = ["attack", "fix"]
+    docs["risk"] = {
+        "step": "risk", "title": "Risk", "params": {},
+        "blocks": [
+            {"id": "risk", "type": "table", "columns": cols, "rows": [["none", cell(30, 30)]]},
+            {"id": "finding_check", "type": "table", "columns": ["fix", "December: Emails sent"],
+             "rows": [["none", "down"]]},
+        ],
+    }  # fmt: skip
+    pres, app = report.build(docs, ROOT / "unused")
+    evidence = pres.split("## 7. Evidence")[1]
+    assert "Every attack against every fix" in evidence
+    assert "Whether the December finding" not in evidence
+    assert "Every attack against every fix" not in app
+    assert "Whether the December finding" in app
+
+
+def test_appendix_file_has_the_rest_and_no_evidence_tables(work, tmp_path):
+    results(work, tmp_path)
+    app = appendix_of(tmp_path)
+    assert app.startswith("# Technical appendix\n")
+    assert re.findall(r"^## (.*)$", app, flags=re.M) == [
+        "Data read", "Noise found", "Identity", "Finding", "Risk"
+    ]  # fmt: skip
+    assert "Owners present" in app and "not run" in app
+    assert "Lower end of range" not in app and "Every attack against every fix" not in app
+    assert "The 10 most important assumptions" not in app
+    assert "| Emails sent | Dec 2001 |" not in app
 
 
 def test_no_number_about_fewer_than_ten_owners_in_run(tmp_path):
@@ -294,7 +340,8 @@ def test_no_number_about_fewer_than_ten_owners_in_run(tmp_path):
     text = (tmp_path / "r" / "PRESENTATION.md").read_text()
     row = next(r for r in text.splitlines() if r.startswith("| Emails sent | Dec 2001 |"))
     assert row == "| Emails sent | Dec 2001 | % change | hidden | hidden | hidden | <10 |"
-    assert "could not be checked (fewer than 10 people were present in both periods)" in text
+    appendix = (tmp_path / "r" / "APPENDIX.md").read_text()
+    assert "could not be checked (fewer than 10 people were present in both periods)" in appendix
 
 
 def test_reports_have_no_work_codes_and_pass_leak_scan(work, tmp_path):
@@ -307,7 +354,7 @@ def test_reports_have_no_work_codes_and_pass_leak_scan(work, tmp_path):
                 codes |= set(df[col])
     text = "".join(p.read_text() for p in tmp_path.rglob("*.md"))
     assert not any(c in text for c in codes)
-    assert leakscan.run([str(tmp_path / "PRESENTATION.md")]) == 0
+    assert leakscan.run([str(tmp_path / "PRESENTATION.md"), str(tmp_path / "APPENDIX.md")]) == 0
 
 
 def test_two_runs_identical(work, tmp_path):
@@ -421,7 +468,7 @@ def raw_docs() -> dict[str, dict | None]:
 
 
 def test_raw_data_table_has_numbers_from_the_step_files():
-    out = report.build(raw_docs(), ROOT / "unused")
+    out = both(raw_docs())
     sec = out.split("## 5.")[1].split("## 6.")[0]
     assert "| What we found | How much | What we did |" in sec
     assert (
@@ -441,7 +488,7 @@ def test_raw_data_numbers_under_ten_people_are_suppressed():
     clean_doc = docs["clean"]
     assert clean_doc is not None
     clean_doc["blocks"][1]["rows"][0][1] = cell(30, 4)
-    sec = report.build(docs, ROOT / "unused").split("## 5.")[1].split("## 6.")[0]
+    sec = both(docs).split("## 5.")[1].split("## 6.")[0]
     assert "| Impossible dates | hidden | Left out. |" in sec
 
 
@@ -455,8 +502,10 @@ def test_appendix_has_plain_labels_one_sentence_per_table_and_top_ten(work, tmp_
         {"id": "dates", "type": "table", "columns": ["status", "messages"],
          "rows": [["out_of_range_before", cell(12, 30)], ["out_of_range_after", cell(15, 30)]]},
     ]  # fmt: skip
-    text = report.build(docs, ROOT / "unused")
-    app = text.split("## 7. Technical appendix")[1]
+    pres, app = report.build(docs, ROOT / "unused")
+    text = pres + app
+    assert "### The 10 most important assumptions" in pres
+    assert "10. No published number describes fewer than 10 people." in pres
     assert "| no @ sign | 12 | 40 |" in app
     assert "| date before 1998 | 12 |" in app and "| date after 2002 | 15 |" in app
     assert (
@@ -464,8 +513,6 @@ def test_appendix_has_plain_labels_one_sentence_per_table_and_top_ten(work, tmp_
         in app
     )
     assert "invalid:no_at" not in app and "copies read" in app
-    assert "### The 10 most important assumptions" in app
-    assert "10. No published number describes fewer than 10 people." in app
     assert "docs/" not in text
     assert "Accepted trade-offs" not in text and "| # | Assumption |" not in text
 
@@ -511,8 +558,18 @@ def test_identity_and_fix_labels_do_not_leak_across_tables():
     docs["identity"] = {"step": "identity", "title": "Identity", "params": {}, "blocks": [block]}
     docs["risk"] = {"step": "risk", "title": "Risk", "params": {}, "blocks": [check]}
     docs["ingest"] = {"step": "ingest", "title": "Data read", "params": {}, "blocks": [simple_cols]}
-    out = report.build(docs, ROOT / "unused")
+    out = both(docs)
     assert "| matched by name | 121 |" in out and "| no owner found | 19 |" in out
     assert "| none (no fix) | down |" in out and "| times rounded to the day | down |" in out
     assert "| Address type | As sender | As recipient |" in out
     assert "| Item | 121 |" not in out
+
+
+def test_appendix_opener_and_cross_references_point_to_presentation(work, tmp_path):
+    results(work, tmp_path)
+    app = appendix_of(tmp_path)
+    assert app.startswith(
+        "# Technical appendix\n\nTechnical details behind [PRESENTATION.md](PRESENTATION.md).\n"
+    )
+    assert "see the limits" not in app and "in this report" not in app
+    assert not re.search(r"^####", app, flags=re.M)

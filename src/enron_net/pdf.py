@@ -10,7 +10,7 @@ import typst
 
 from . import config
 
-DOCS = ("PRESENTATION", "DECISIONS", "AI_WORKFLOW")
+DOCS = ("PRESENTATION", "APPENDIX", "DECISIONS", "AI_WORKFLOW")
 FIXED_TIME = datetime(2001, 1, 1, tzinfo=UTC)
 H1 = re.compile(r"^# +(.+?)\s*$", re.MULTILINE)
 PREAMBLE = """\

@@ -62,7 +62,11 @@ def test_all_passes_every_stage(synth_run):
     assert "*The question we checked:" in short
     assert (base / "deliverables" / "figures" / "network.png").exists()
     assert not (base / "deliverables" / "figures" / "finding.png").exists()
-    assert (base / "deliverables" / "PRESENTATION.pdf").read_bytes().startswith(b"%PDF")
+    for name in ("PRESENTATION", "APPENDIX"):
+        assert (base / "deliverables" / f"{name}.pdf").read_bytes().startswith(b"%PDF")
+    appendix = (base / "deliverables" / "APPENDIX.md").read_text()
+    assert appendix.startswith("# Technical appendix")
+    assert "(APPENDIX.md)" in text and "## 7. Evidence" in text
 
 
 def test_synth_corpus_planted_december_2001_change_is_found(synth_run):
@@ -73,9 +77,10 @@ def test_synth_corpus_planted_december_2001_change_is_found(synth_run):
     sent = dec["Emails sent"]
     outside = dec["Sent mail going outside Enron"]
     assert sent[5]["value"] < 0 and outside[4]["value"] > 0
-    text = (base / "deliverables" / "PRESENTATION.md").read_text()
+    appendix = (base / "deliverables" / "APPENDIX.md").read_text()
     assert (
-        "We found no sign in owners' sent mail that anything changed before the bankruptcy" in text
+        "We found no sign in owners' sent mail that anything changed before the bankruptcy"
+        in appendix
     )
     risk = json.loads((base / "data" / "work" / "report" / "risk.json").read_text())
     assert any(b["id"] == "risk_simple" for b in risk["blocks"])
@@ -93,10 +98,12 @@ def test_clean_removes_only_generated_files_and_slides_are_gone():
     assert "slides" not in makefile and not (ROOT / "slides").exists()
     clean = run(["make", "-n", "clean"]).stdout
     assert "data/raw" not in clean and "data/private" in clean
-    assert "deliverables/PRESENTATION.md" in clean and "deliverables/figures" in clean
+    assert "deliverables/PRESENTATION.md" in clean and "deliverables/APPENDIX.md" in clean
+    assert "deliverables/figures" in clean
     assert "deliverables/*.pdf" not in clean
     assert all(
-        f"deliverables/{n}.pdf" in clean for n in ("PRESENTATION", "DECISIONS", "AI_WORKFLOW")
+        f"deliverables/{n}.pdf" in clean
+        for n in ("PRESENTATION", "APPENDIX", "DECISIONS", "AI_WORKFLOW")
     )
     assert "DECISIONS.md" not in clean and "AI_WORKFLOW.md" not in clean
     assert "deliverables " not in clean and not clean.strip().endswith("deliverables")
@@ -104,7 +111,7 @@ def test_clean_removes_only_generated_files_and_slides_are_gone():
 
 def test_deliverables_layout_and_no_public_link_into_docs():
     names = {p.name for p in (ROOT / "deliverables").glob("*.md")}
-    assert names == {"PRESENTATION.md", "DECISIONS.md", "AI_WORKFLOW.md"}
+    assert names == {"PRESENTATION.md", "APPENDIX.md", "DECISIONS.md", "AI_WORKFLOW.md"}
     pdfs = {p.name for p in (ROOT / "deliverables").glob("*.pdf")}
     assert pdfs == {n.replace(".md", ".pdf") for n in names}
     assert (ROOT / "deliverables" / "figures" / "network.png").exists()

@@ -84,8 +84,8 @@ HEADLINE_TEMPLATE = (
     "test ({top_band} of the most active). Rounding times {time_verb} how many people can be "
     "recognised: {none_rm}% with no fix, {month_rm}% with month. Hiding people with few "
     "emails removes {removed_pct}% of people {supp_clause} ({supp_kept}% of those left). We "
-    "release only the aggregate tables in this report, where every number about people "
-    "covers at least {param:min_people} people."
+    "release only the aggregate tables in PRESENTATION.md and APPENDIX.md, "
+    "where every number about people covers at least {param:min_people} people."
 )
 SHORT_TEMPLATE = (
     "**Privacy.** We replaced every person with a code. Our tests still show that about "

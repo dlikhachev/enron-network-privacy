@@ -622,7 +622,7 @@ def test_section_four_in_the_report():
 
     _, _, _, result = make_persons_and_result()
     docs = {s: None for s in report.schema.REPORT_JSON_STEPS} | {"risk": result}
-    sec = report.build(docs, ROOT / "unused").split("## 4.")[1].split("## 5.")[0]
+    sec = report.build(docs, ROOT / "unused")[0].split("## 4.")[1].split("## 5.")[0]
     order = ["**Result:** Codes alone", "**How we tested**", "1. Match exact sending times.",
              "3. Rebuild the network from the public emails", "| Fix we tried |",
              "**What this means**",

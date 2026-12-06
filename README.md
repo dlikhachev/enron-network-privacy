@@ -7,7 +7,7 @@ Turns the public Enron email headers into a pseudonymized communication network,
 ## Project structure
 
 ```
-deliverables/  PRESENTATION.md (results, written by the code), DECISIONS.md, AI_WORKFLOW.md, a PDF of each (made by `make pdf`), figures/
+deliverables/  PRESENTATION.md and APPENDIX.md (results and technical appendix, written by the code), DECISIONS.md, AI_WORKFLOW.md, a PDF of each of the four (made by `make pdf`), figures/
 src/enron_net/ the code: ingest, clean, identity, analyze, risk, report
 tests/         tests on small fake mailboxes
 scripts/       download and checksum script
